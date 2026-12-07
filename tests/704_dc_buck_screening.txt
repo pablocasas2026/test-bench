@@ -1,0 +1,30 @@
+MIL-STD-704F-inspired DC screening (NOT qualification)
+DUT: UCTRONICS 9/12/24 V to 5 V buck
+Source: KD3005D (30 V / 5 A max)
+Measure: RIGOL DHO802 (CH1 = VIN, CH2 = VOUT)
+
+SAFETY
+- Read the buck module for VIN max. If it says 24 V max, do NOT apply 28 V.
+- Set current limit BEFORE enabling output. Start at 0.3 A.
+- 10x probes. Ground clips short. No floating scope earth loops if you can avoid them.
+- Do not power MCU boards from an untested 5 V rail.
+
+SETUP
+1. KD3005D: voltage 0 V, current limit 0.30 A, output OFF.
+2. Buck VIN+ / VIN- to PSU + / -.
+3. DHO802 CH1 on VIN, CH2 on 5 V out (module 5 V pad to GND).
+4. Optional load: 100 ohm 0.5 W or known 5 V load (~50 mA). Note if no load.
+
+RUN (output ON only after wiring checked)
+A) VIN = 12.0 V. Record: I_in, VOUT DC, VOUT ripple mVpp (AC couple CH2, 20 MHz BW limit ON).
+B) VIN = 24.0 V. Same measurements. Watch current; if it rails at 0.3 A, stop and inspect.
+C) 28 V ONLY if VIN rating >= 30 V. Same measurements.
+D) Output OFF. Photos of setup.
+
+PASS/FAIL (engineering only, not 704)
+- VOUT within 5.0 V +/- 0.25 V under the load you used
+- No thermal smell, no current runaway
+- Ripple recorded (no 704 limit claimed)
+
+461-adjacent add-on (optional, same sitting)
+- TinySA near the inductor, 1 MHz-30 MHz, max-hold. Screenshot. Label "near-field sniff, not CE102".

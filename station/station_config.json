@@ -1,0 +1,27 @@
+{
+  "psu": {
+    "port": null,
+    "baud": 9600,
+    "note": "Korad/KD3005P-style USB CDC if present. KD3005D may be panel-only."
+  },
+  "dut_uart": {
+    "port": "COM7",
+    "baud": 115200,
+    "note": "MAX78000 DAPLink CDC"
+  },
+  "ftdi": {
+    "port": null,
+    "baud": 115200,
+    "note": "DSD TECH SH-U09C5"
+  },
+  "rigol": {
+    "resource": null,
+    "note": "USB TMC or LAN. pyvisa optional later."
+  },
+  "limits": {
+    "psu_vmax": 30.0,
+    "psu_imax": 5.0,
+    "default_ilimit": 0.30,
+    "buck_vin_max_until_labeled": 24.0
+  }
+}

@@ -1,0 +1,39 @@
+TEST STATION LAYOUT (physical)
+==============================
+Desk left to right: Bay A Power | Bay B Digital | Bay C RF | PC
+Under/edge: Bay D Network (SG105 + UGREEN)
+
+BAY A — POWER
+  KD3005D banana: + / -  -->  UCTRONICS buck VIN+ / VIN-
+  Buck 5V / GND          -->  DUT rail (Pico/sensors only after this rail is proven)
+  DHO802 CH1 10x         -->  buck VIN  (probe tip VIN, ground VIN-)
+  DHO802 CH2 10x         -->  buck 5V out
+  Rule: current limit 0.30 A before OUTPUT ON. Read buck VIN max before 24 V / 28 V.
+
+BAY B — DIGITAL
+  MAX78000FTHR: Pico debugger USB to PC (COM7 DAPLink UART 115200)
+  Pico 2: USB to PC; 3.3 V I2C to TMP102; BME280 at 3.3 V or 5 V per module marking
+  ESP-WROOM-32: USB or FTDI SH-U09C5 (3.3 V TTL, not 5 V)
+  WT32-ETH01: 5 V power from proven rail; RJ45 to SG105; UART to FTDI 3.3 V
+  SN65HVD230: 3.3 V, CANH/CANL later (needs a second CAN node)
+
+BAY C — RF (default safe patch)
+  RF gen --SMA--> 30 dB 10 W attenuator --SMA--> TinySA Ultra+
+  Alternate: RF gen --SMA--> TOJOIN 50 ohm load
+  NanoVNA-F V2 Port1 --> Superbat RG316 --> DUT (filter / attenuator / load)
+  CC1101: antennas; TinySA sniff 433 MHz, do not conductively jam the TinySA input
+  RTL-SDR: USB direct to PC, antenna; second look 100 kHz-1.75 GHz
+
+BAY D — NETWORK
+  UGREEN USB-Ethernet in PC
+  TL-SG105 ports: PC, DHO802 LAN (optional), WT32-ETH01, spare
+  Unmanaged. Same subnet, DHCP from home router if SG105 uplinks, or static if isolated.
+
+USB HUB (Acer)
+  OK: FTDI, PSU USB if present, phone/spare
+  Avoid if flaky: TinySA, NanoVNA, RTL-SDR, MAX78000 Pico debugger
+
+SAFETY
+  TinySA max input is low (about +10 dBm or less depending on mode). Always 30 dB pad on generators.
+  No 115 VAC 400 Hz. KD3005D is 30 V DC only.
+  Station software never enables PSU output unless --on is passed after --i limit.

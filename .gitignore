@@ -1,0 +1,17 @@
+# Firmware build products
+max78000_hello/build/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Station runtime logs (keep the folder)
+station/results/*.json
+station/results/*.jsonl
+
+# OS / editor
+Thumbs.db
+.DS_Store
+*.swp

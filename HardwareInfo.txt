@@ -1,0 +1,76 @@
+Microcontroller:
+MAX78000FTHR (Analog Devices Feather)
+TARGET=MAX78000
+BOARD=FTHR_RevA
+Debugger: onboard MAX32625PICO (CMSIS-DAP), USB
+UART: 115200 8-N-1
+
+Install root (no spaces):
+C:\MaximSDK
+
+Windows user environment:
+MAXIM_PATH=C:\MaximSDK
+
+Optional PATH (after install; folder names can vary slightly):
+C:\MaximSDK\Tools\GNUTools\bin
+C:\MaximSDK\Tools\OpenOCD\bin
+C:\MaximSDK\Tools\MSYS2\usr\bin
+
+Cursor user settings.json (forward slashes):
+"MAXIM_PATH": "C:/MaximSDK"
+
+Project .vscode/settings.json:
+"target": "MAX78000"
+"board": "FTHR_RevA"
+
+--- Test bench (not required to compile/flash MAX78000) ---
+Network:
+  TL-SG105 — TP-Link 5-port Gigabit unmanaged switch
+  Role: LAN hub for PC + instruments with Ethernet. No web UI, no VLANs.
+  Plug: PC, Rigol, spectrum analyzer, network analyzer (whatever has LAN).
+
+Oscilloscope:
+  RIGOL DHO802 — 70 MHz, 2 CH, 12-bit
+  Role: GPIO/LED, UART, ripple, 704-like DC measurements.
+  Control: USB or LAN SCPI.
+
+Spectrum analyzer:
+  SEESii TinySA Ultra+ ZS406 — 100 kHz to 5.4 GHz (screening only)
+
+Network analyzer / VNA:
+  SEESII NanoVNA-F V2 — 50 kHz to 3 GHz
+
+Power:
+  KD3005D — 30 V, 5 A DC linear supply
+
+Other MCUs: Pico 2, ESP-WROOM-32, WT32-ETH01, MAX78000FTHR (see list below)
+
+How they connect:
+  PC USB  -> MAX78000FTHR Pico (flash/debug) + Feather UART
+  PC USB  -> Rigol / SA / VNA if using USB SCPI
+  PC LAN  -> TL-SG105 -> instrument LAN ports
+  Scope probes -> MAX78000 pins (LED, UART TX, P2.5 CNN boost, clocks)
+
+
+Raspberry Pico 2
+TMP102 sensor
+UCTRONICS DC 9V, 12V, 24V to 5V Buck converter module step down dual voltage
+DSD TEch SH-U09C5 USB to TTL UART Converter Cable with FTDI chip 
+BME280 5V sensor module atmospheric pressure temperature humidity sensor I2C SPI breakout
+WT32-ETH01 ESP32 development board embedded serial port to etherenet and Wi-Fi/Bluetooth Dual mode
+hiBCTR SN65HVD230 CAN transceiver module
+ESP-WROOM-32 ESP32 dev board 2.4GHz dual-mode wifi-bluetooth dual cores Microcontroller processor integrated
+UGREEN USB to ethernet adapter
+TP-Link TL-SG105 5 port gigabit switch
+JMT Bandpass Filter SMI connector anti-interference for RFID receiver
+TOJOIN SMA male load rf termination DC to 8GHz
+10W 30dB sma attenuator
+SEESII NanoVNA-F V2 Vector network analyzer 50kHz-3GHz
+SEESii TinySA Ultra+ ZS406 Specturm Analyzer, 4 Inch 100kHz to 5.4 3GHz
+Superbat SMA Mal to SMA female rg316 coaxial Cable
+RF signal generator dev board, https://www.amazon.com/dp/B0D7PS39WM?ref=ppx_yo2ov_dt_b_fed_asin_title, RF Signal Generator Dev Board, 35M-4.4GHz, SPI Lock Detect
+SEOJANW 2-Pack CC1101 433MHz Long-Range RF Modules with SMA Antennas, https://www.amazon.com/dp/B0GVYDY8X8?ref=ppx_yo2ov_dt_b_fed_asin_title&th=1
+Nooelec RTL-SDR v5 Bundle - NESDR Smart HF/VHF/UHF (100kHz-1.75GHz) Software Defined Radio. Premium RTLSDR w/ 0.5PPM TCXO
+KD3005D - Precision Variable Adjustable 30V, 5A DC Linear Power Supply Digital
+RIGOL DHO802 Portable Digital Oscilloscope, 70MHz, 2CH, 12-Bit Resolution
+Acer USB Hub 4 Ports, Multiple USB 3.0 Hub, USBA Splitter for Laptop/PC 2FT
